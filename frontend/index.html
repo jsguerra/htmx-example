@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home | HTMX App</title>
+    <link rel="stylesheet" href="/src/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.10/dist/htmx.min.js"
+            integrity="sha384-H5SrcfygHmAuTDZphMHqBJLc3FhssKjG7w/CeCpFReSfwBWDTKpkzPP8c+cLsK+V"
+            crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <nav class="nav">
+      <div class="nav__container">
+        <a class="nav__logo" href="/">HTMX App</a>
+        <ul class="nav__list">
+          <li class="nav__item">
+            <a class="nav__link nav__link--active" href="/">Home</a>
+          </li>
+          <li class="nav__item">
+            <a class="nav__link" href="/users/">Users</a>
+          </li>
+          <li class="nav__item">
+            <a class="nav__link" href="/photos/">Photos</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <main id="content" class="main"
+          hx-get="/api/pages/home"
+          hx-trigger="load"
+          hx-on:htmx:send-error="this.innerHTML = document.getElementById('error-tpl').innerHTML"
+          hx-on:htmx:response-error="this.innerHTML = document.getElementById('error-tpl').innerHTML">
+      <noscript>
+        <div class="noscript-notice">
+          <h2 class="noscript-notice__title">JavaScript Required</h2>
+          <p class="noscript-notice__message">This application requires JavaScript to load content. Please enable JavaScript in your browser, or use the links below to navigate.</p>
+          <ul class="noscript-notice__links">
+            <li><a href="/users/">Users</a></li>
+            <li><a href="/photos/">Photos</a></li>
+          </ul>
+        </div>
+      </noscript>
+    </main>
+
+    <template id="error-tpl">
+      <div class="error-notice">
+        <h2 class="error-notice__title">Unable to connect</h2>
+        <p class="error-notice__message">The server is currently unreachable. Please check that the backend is running and try again.</p>
+        <button class="error-notice__retry" onclick="location.reload()">Retry</button>
+      </div>
+    </template>
+  </body>
+</html>

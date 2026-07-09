@@ -1,0 +1,13 @@
+{
+  "name": "htmx-express-backend",
+  "version": "1.0.0",
+  "description": "HTMX application with Express.js MVC backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0"
+  }
+}

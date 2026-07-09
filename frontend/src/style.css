@@ -1,0 +1,456 @@
+/* ========================================
+   Reset
+   ======================================== */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background-color: #f5f5f5;
+}
+
+/* ========================================
+   HTMX Indicator
+   ======================================== */
+
+.htmx-indicator {
+  opacity: 0;
+  transition: opacity 200ms ease-in;
+}
+
+.htmx-request .htmx-indicator,
+.htmx-request.htmx-indicator {
+  opacity: 1;
+}
+
+/* ========================================
+   Nav Block
+   ======================================== */
+
+.nav {
+  background-color: #1a1a2e;
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.nav__container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav__logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #e94560;
+  text-decoration: none;
+}
+
+.nav__logo:hover {
+  color: #ff6b81;
+}
+
+.nav__list {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+}
+
+.nav__item {
+  list-style: none;
+}
+
+.nav__link {
+  color: #eee;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.25rem 0;
+  transition: color 0.2s;
+}
+
+.nav__link:hover {
+  color: #e94560;
+}
+
+.nav__link--active {
+  color: #e94560;
+  border-bottom: 2px solid #e94560;
+}
+
+/* ========================================
+   Main Content Area
+   ======================================== */
+
+.main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  min-height: calc(100vh - 64px);
+}
+
+/* ========================================
+   Hero Block
+   ======================================== */
+
+.hero {
+  text-align: center;
+  padding: 6rem 1rem 4rem;
+}
+
+.hero__title {
+  font-size: 2.75rem;
+  margin-bottom: 1rem;
+  color: #1a1a2e;
+}
+
+.hero__subtitle {
+  font-size: 1.2rem;
+  color: #666;
+  margin-bottom: 2.5rem;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero__actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.hero__link {
+  display: inline-block;
+  padding: 0.85rem 2.25rem;
+  background-color: #e94560;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: background-color 0.2s, transform 0.15s;
+}
+
+.hero__link:hover {
+  background-color: #c73650;
+  transform: translateY(-1px);
+}
+
+.hero__link--secondary {
+  background-color: #1a1a2e;
+}
+
+.hero__link--secondary:hover {
+  background-color: #16213e;
+}
+
+/* ========================================
+   Page Block
+   ======================================== */
+
+.page {
+  padding: 1rem 0;
+}
+
+.page__title {
+  font-size: 2rem;
+  color: #1a1a2e;
+  margin-bottom: 1.5rem;
+}
+
+/* ========================================
+   Search Block
+   ======================================== */
+
+.search {
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.search__input {
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  font-size: 1rem;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+  background: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search__input:focus {
+  border-color: #e94560;
+  box-shadow: 0 0 0 3px rgba(233, 69, 96, 0.15);
+}
+
+.search__indicator {
+  display: block;
+  margin-top: 0.5rem;
+  color: #888;
+  font-size: 0.875rem;
+  font-style: italic;
+}
+
+/* ========================================
+   User List Block
+   ======================================== */
+
+.user-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.user-list__empty {
+  text-align: center;
+  color: #888;
+  padding: 3rem;
+  font-size: 1.1rem;
+  grid-column: 1 / -1;
+}
+
+/* ========================================
+   User Card Block
+   ======================================== */
+
+.user-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.user-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.user-card__avatar {
+  width: 52px;
+  height: 52px;
+  background-color: #e94560;
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.user-card__name {
+  font-size: 1.15rem;
+  color: #1a1a2e;
+  margin-bottom: 0.15rem;
+}
+
+.user-card__username {
+  color: #e94560;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.user-card__details {
+  border-top: 1px solid #eee;
+  padding-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.user-card__detail {
+  font-size: 0.875rem;
+  color: #555;
+}
+
+.user-card__label {
+  font-weight: 600;
+  color: #1a1a2e;
+  display: inline-block;
+  min-width: 75px;
+}
+
+/* ========================================
+   Photo Grid Block
+   ======================================== */
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+/* ========================================
+   Photo Card Block
+   ======================================== */
+
+.photo-card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.photo-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.photo-card__image {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+  background-color: #eee;
+}
+
+.photo-card__title {
+  padding: 0.85rem 1rem;
+  font-size: 0.85rem;
+  color: #555;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ========================================
+   Error Block
+   ======================================== */
+
+.error {
+  color: #e94560;
+  text-align: center;
+  padding: 2rem;
+  font-size: 1rem;
+}
+
+/* ========================================
+   Error Notice Block
+   ======================================== */
+
+.error-notice {
+  text-align: center;
+  padding: 4rem 1.5rem;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.error-notice__title {
+  font-size: 1.5rem;
+  color: #1a1a2e;
+  margin-bottom: 0.75rem;
+}
+
+.error-notice__message {
+  color: #666;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.error-notice__retry {
+  padding: 0.65rem 1.75rem;
+  background-color: #e94560;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.error-notice__retry:hover {
+  background-color: #c73650;
+}
+
+/* ========================================
+   Noscript Notice Block
+   ======================================== */
+
+.noscript-notice {
+  text-align: center;
+  padding: 4rem 1.5rem;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.noscript-notice__title {
+  font-size: 1.5rem;
+  color: #1a1a2e;
+  margin-bottom: 0.75rem;
+}
+
+.noscript-notice__message {
+  color: #666;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.noscript-notice__links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+}
+
+.noscript-notice__links a {
+  color: #e94560;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.noscript-notice__links a:hover {
+  text-decoration: underline;
+}
+
+/* ========================================
+   Responsive
+   ======================================== */
+
+@media (max-width: 600px) {
+  .nav__container {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .nav__list {
+    gap: 1.25rem;
+  }
+
+  .hero__title {
+    font-size: 2rem;
+  }
+
+  .hero__subtitle {
+    font-size: 1rem;
+  }
+
+  .user-list {
+    grid-template-columns: 1fr;
+  }
+
+  .photo-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1rem;
+  }
+}
